@@ -99,6 +99,7 @@ jobs:
     # on the stock runners. Since no developer iteration loop depends on this, we use the stock gh runners. If
     # we need to bring back the AWS runners, checkout 98f3e85a9ea2634298653642b18ac38fd1b85929 as a reference.
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     needs:
       - changes
     # Because scheduled builds on main require us to skip the changes job. Use always() to force this to run on master.
