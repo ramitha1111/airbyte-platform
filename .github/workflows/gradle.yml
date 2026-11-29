@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "gradle.yml"
+# Estimated savings: ~2 min/run
+#
 # The goal of this build is to make sure that OSS contributors can build the project and run the tests
 # so that they can develop locally. It is NOT a release verification. As such, we just run build and
 # unit test. No additional acceptance test, etc.
@@ -24,6 +29,10 @@ on:
       - main
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions: write-all
 
 jobs:
